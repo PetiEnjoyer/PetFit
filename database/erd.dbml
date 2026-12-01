@@ -1,0 +1,253 @@
+Project PetFit {
+    database_type: 'MySQL'
+    Note: 'A schema.sql fizikai sémája MySQL és MariaDB környezethez. Az adatbázis utf8mb4 karakterkészletet és utf8mb4_unicode_ci rendezést használ, a táblák InnoDB típusúak.'
+}
+
+Enum user_role {
+    user
+    admin
+}
+
+Enum pet_species {
+    dog
+    cat
+    reptile
+    fish
+    rodent
+}
+
+Enum pet_size {
+    small
+    medium
+    large
+}
+
+Enum pet_activity {
+    low
+    medium
+    high
+}
+
+Enum pet_gender {
+    female
+    male
+    unknown
+}
+
+Enum order_status {
+    pending
+    processing
+    shipped
+    delivered
+    completed
+    cancelled
+}
+
+Enum order_shipping_method {
+    courier
+    pickup_point
+}
+
+Table users {
+    id "int unsigned" [pk, increment, not null]
+    username varchar(40) [not null, unique]
+    email varchar(254) [null, default: null, unique, note: 'Meglévő fióknál üres lehet. Új regisztrációhoz kötelező.']
+    password_hash varchar(60) [not null, note: 'bcrypt jelszóhash']
+    role user_role [not null, default: 'user']
+    created_at timestamp [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table sessions {
+    token_hash char(64) [pk, not null, note: 'SHA-256 hexadecimális lenyomat. CHARACTER SET ascii COLLATE ascii_bin.']
+    user_id "int unsigned" [not null]
+    expires_at datetime [not null, note: 'UTC szerinti lejárati dátum.']
+
+    indexes {
+        expires_at [name: 'sessions_expiry']
+        user_id [name: 'user_id', note: 'Az InnoDB hozza létre az idegen kulcshoz.']
+    }
+}
+
+Table pets {
+    id "int unsigned" [pk, increment, not null]
+    user_id "int unsigned" [not null]
+    name varchar(60) [not null]
+    species pet_species [not null]
+    breed varchar(80) [not null, default: '']
+    birth_date date [not null]
+    weight decimal(8,3) [not null, check: `weight > 0`, note: 'Kilogramm']
+    size pet_size [not null]
+    activity_level pet_activity [not null]
+    gender pet_gender [not null, default: 'unknown']
+
+    indexes {
+        (user_id, id) [unique, name: 'pet_owner']
+    }
+}
+
+Table active_pets {
+    user_id "int unsigned" [pk, not null]
+    pet_id "int unsigned" [not null]
+
+    indexes {
+        (user_id, pet_id) [name: 'user_id', note: 'Az InnoDB hozza létre az összetett idegen kulcshoz.']
+    }
+
+    Note: 'Felhasználónként legfeljebb egy aktív profil. Az összetett hivatkozás biztosítja a profil tulajdonjogát.'
+}
+
+Table categories {
+    id "int unsigned" [pk, increment, not null]
+    name varchar(80) [not null, unique]
+    slug varchar(80) [not null, unique]
+}
+
+Table products {
+    id "int unsigned" [pk, increment, not null]
+    category_id "int unsigned" [not null]
+    name varchar(120) [not null]
+    description text [not null]
+    species pet_species [not null]
+    price decimal(10,2) [not null, check: `price >= 0`]
+    stock "int unsigned" [not null, default: 0, note: 'Készlet a méretváltozat nélküli termékhez.']
+    image_url varchar(500) [null, default: null]
+    deleted_at datetime [null, default: null, note: 'A katalógusból törölt termék időbélyege.']
+    created_at timestamp [not null, default: `CURRENT_TIMESTAMP`]
+
+    indexes {
+        (species, deleted_at) [name: 'catalog_species']
+        category_id [name: 'category_id', note: 'Az InnoDB hozza létre az idegen kulcshoz.']
+    }
+}
+
+Table product_sizes {
+    id "int unsigned" [pk, increment, not null]
+    product_id "int unsigned" [not null]
+    size_name varchar(50) [not null]
+    min_neck "decimal(7,2) unsigned" [null, default: null, note: 'Centiméter']
+    max_neck "decimal(7,2) unsigned" [null, default: null, note: 'Centiméter']
+    min_chest "decimal(7,2) unsigned" [null, default: null, note: 'Centiméter']
+    max_chest "decimal(7,2) unsigned" [null, default: null, note: 'Centiméter']
+    min_weight "decimal(8,3) unsigned" [null, default: null, note: 'Kilogramm']
+    max_weight "decimal(8,3) unsigned" [null, default: null, note: 'Kilogramm']
+    stock "int unsigned" [not null, default: 0]
+
+    indexes {
+        (product_id, size_name) [unique, name: 'product_size_name']
+        (product_id, id) [unique, name: 'size_product']
+    }
+
+    checks {
+        `min_neck IS NULL OR max_neck IS NULL OR min_neck <= max_neck`
+        `min_chest IS NULL OR max_chest IS NULL OR min_chest <= max_chest`
+        `min_weight IS NULL OR max_weight IS NULL OR min_weight <= max_weight`
+    }
+}
+
+Table product_pet_rules {
+    id "int unsigned" [pk, increment, not null]
+    product_id "int unsigned" [not null]
+    species pet_species [null, default: null]
+    min_age "smallint unsigned" [null, default: null, note: 'Betöltött hónapok']
+    max_age "smallint unsigned" [null, default: null, note: 'Betöltött hónapok']
+    min_weight "decimal(8,3) unsigned" [null, default: null, note: 'Kilogramm']
+    max_weight "decimal(8,3) unsigned" [null, default: null, note: 'Kilogramm']
+    pet_size pet_size [null, default: null]
+    activity_level pet_activity [null, default: null]
+
+    indexes {
+        product_id [name: 'product_id', note: 'Az InnoDB hozza létre az idegen kulcshoz.']
+    }
+
+    checks {
+        `min_age IS NULL OR max_age IS NULL OR min_age <= max_age`
+        `min_weight IS NULL OR max_weight IS NULL OR min_weight <= max_weight`
+    }
+}
+
+Table cart_items {
+    id "int unsigned" [pk, increment, not null]
+    user_id "int unsigned" [not null]
+    product_id "int unsigned" [not null]
+    product_size_id "int unsigned" [null, default: null]
+    size_key "int unsigned" [note: 'GENERATED ALWAYS AS (IFNULL(product_size_id, 0)) STORED. A méret nélküli tétel kulcsa 0.']
+    quantity "int unsigned" [not null, check: `quantity > 0`]
+
+    indexes {
+        (user_id, product_id, size_key) [unique, name: 'cart_product_size']
+        (product_id, product_size_id) [name: 'product_id', note: 'Az InnoDB hozza létre az összetett idegen kulcshoz.']
+    }
+}
+
+Table favourites {
+    user_id "int unsigned" [not null]
+    product_id "int unsigned" [not null]
+    created_at timestamp [not null, default: `CURRENT_TIMESTAMP`]
+
+    indexes {
+        (user_id, product_id) [pk]
+        product_id [name: 'product_id', note: 'Az InnoDB hozza létre az idegen kulcshoz.']
+    }
+}
+
+Table orders {
+    id "int unsigned" [pk, increment, not null]
+    user_id "int unsigned" [not null]
+    status order_status [not null, default: 'pending']
+    shipping_address varchar(500) [not null, note: 'A kézbesítési cím vagy az átvételi pont címe a rendelés leadásakor.']
+    shipping_method order_shipping_method [null, default: null, note: 'Korábbi rendelésnél üres lehet.']
+    shipping_fee decimal(10,2) [not null, default: 0, check: `shipping_fee >= 0`, note: 'Szállítási díj a rendelés leadásakor.']
+    shipping_details json [null, default: null, note: 'Szállítási adatok a rendelés leadásakor. A MariaDB-ben LONGTEXT JSON_VALID ellenőrzéssel.']
+    total_price decimal(14,2) [not null, check: `total_price >= 0`]
+    created_at timestamp [not null, default: `CURRENT_TIMESTAMP`]
+
+    indexes {
+        (user_id, created_at) [name: 'orders_user_date']
+    }
+}
+
+Table order_items {
+    id "int unsigned" [pk, increment, not null]
+    order_id "int unsigned" [not null]
+    product_id "int unsigned" [not null]
+    product_name varchar(120) [not null, note: 'A termék neve a rendelés leadásakor.']
+    size_name varchar(50) [null, default: null, note: 'A kiválasztott méret neve a rendelés leadásakor.']
+    quantity "int unsigned" [not null, check: `quantity > 0`]
+    unit_price decimal(10,2) [not null, check: `unit_price >= 0`, note: 'A termék egységára a rendelés leadásakor.']
+
+    indexes {
+        order_id [name: 'order_id', note: 'Az InnoDB hozza létre az idegen kulcshoz.']
+        product_id [name: 'product_id', note: 'Az InnoDB hozza létre az idegen kulcshoz.']
+    }
+}
+
+Table reviews {
+    id "int unsigned" [pk, increment, not null]
+    user_id "int unsigned" [not null]
+    product_id "int unsigned" [not null]
+    rating "tinyint unsigned" [not null, check: `rating BETWEEN 1 AND 5`]
+    comment varchar(1000) [not null]
+    created_at timestamp [not null, default: `CURRENT_TIMESTAMP`]
+
+    indexes {
+        (user_id, product_id) [unique, name: 'review_user_product']
+        product_id [name: 'product_id', note: 'Az InnoDB hozza létre az idegen kulcshoz.']
+    }
+}
+
+Ref sessions_ibfk_1: sessions.user_id > users.id [delete: cascade, update: restrict]
+Ref pets_ibfk_1: pets.user_id > users.id [delete: cascade, update: restrict]
+Ref active_pets_ibfk_1: pets.(user_id, id) - active_pets.(user_id, pet_id) [delete: cascade, update: restrict]
+Ref products_ibfk_1: products.category_id > categories.id [delete: restrict, update: restrict]
+Ref product_sizes_ibfk_1: product_sizes.product_id > products.id [delete: cascade, update: restrict]
+Ref product_pet_rules_ibfk_1: product_pet_rules.product_id > products.id [delete: cascade, update: restrict]
+Ref cart_items_ibfk_1: cart_items.user_id > users.id [delete: cascade, update: restrict]
+Ref cart_items_ibfk_2: cart_items.product_id > products.id [delete: cascade, update: restrict]
+Ref cart_items_ibfk_3: cart_items.(product_id, product_size_id) > product_sizes.(product_id, id) [delete: cascade, update: restrict]
+Ref favourites_ibfk_1: favourites.user_id > users.id [delete: cascade, update: restrict]
+Ref favourites_ibfk_2: favourites.product_id > products.id [delete: cascade, update: restrict]
+Ref orders_ibfk_1: orders.user_id > users.id [delete: restrict, update: restrict]
+Ref order_items_ibfk_1: order_items.order_id > orders.id [delete: cascade, update: restrict]
+Ref order_items_ibfk_2: order_items.product_id > products.id [delete: restrict, update: restrict]
+Ref reviews_ibfk_1: reviews.user_id > users.id [delete: cascade, update: restrict]
+Ref reviews_ibfk_2: reviews.product_id > products.id [delete: cascade, update: restrict]

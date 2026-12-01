@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiókom · PetFit</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/account.css">
+    <script src="/store.js" defer></script>
+    <script src="/account-common.js" defer></script>
+    <script src="/fiok.js" defer></script>
+</head>
+<body>
+    <header id="site-header"></header>
+    <main id="main-content" class="page-content customer-page">
+        <div class="customer-heading">
+            <h1>Fiókom</h1>
+            <button type="button" class="button" id="logout" hidden>Kijelentkezés</button>
+        </div>
+        <p id="account-identity" class="customer-name" hidden></p>
+        <nav class="customer-actions customer-links" aria-label="Fiók navigáció">
+            <a href="/kedvencek.html">Kedvenceim</a>
+            <a href="/rendelesek.html">Rendeléseim</a>
+        </nav>
+        <p id="page-status" class="status" role="status" hidden></p>
+        <section id="pet-profiles" class="customer-panel" hidden>
+            <div class="customer-heading">
+                <h2>Kisállat-profilok</h2>
+                <button type="button" class="button" id="add-pet">Új kisállat</button>
+            </div>
+            <p>A kiválasztott profil segít személyre szabni a termékajánlásokat.</p>
+            <label for="active-pet" class="field-label">Aktív kisállat</label>
+            <select id="active-pet" class="active-pet-select"><option value="">Nincs kiválasztva</option></select>
+            <p id="pets-empty" hidden>Még nincs kisállat-profilod.</p>
+            <ul id="pet-list" class="customer-items" role="list" aria-label="Kisállataim"></ul>
+        </section>
+        <section id="pet-editor" class="customer-panel" hidden>
+            <h2 id="pet-form-heading">Új kisállat</h2>
+            <form id="pet-form" class="customer-form customer-form-grid" method="post">
+                <label>Név <input name="name" maxlength="60" required></label>
+                <label>Állatfaj
+                    <select name="species" required>
+                        <option value="">Válassz…</option>
+                        <option value="dog">Kutya</option>
+                        <option value="cat">Macska</option>
+                        <option value="reptile">Hüllő</option>
+                        <option value="fish">Hal</option>
+                        <option value="rodent">Rágcsáló</option>
+                    </select>
+                </label>
+                <label>Fajta <input name="breed" maxlength="80"></label>
+                <label>Születési dátum <input type="date" name="birth_date" min="1000-01-01" required></label>
+                <label>Súly (kg) <input type="number" name="weight" min="0.001" max="99999.999" step="0.001" required></label>
+                <label>Testméret
+                    <select name="size" required>
+                        <option value="">Válassz…</option>
+                        <option value="small">Kicsi</option>
+                        <option value="medium">Közepes</option>
+                        <option value="large">Nagy</option>
+                    </select>
+                </label>
+                <label>Aktivitás
+                    <select name="activity_level" required>
+                        <option value="">Válassz…</option>
+                        <option value="low">Alacsony</option>
+                        <option value="medium">Közepes</option>
+                        <option value="high">Magas</option>
+                    </select>
+                </label>
+                <label>Nem
+                    <select name="gender">
+                        <option value="unknown">Nincs megadva</option>
+                        <option value="female">Nőstény</option>
+                        <option value="male">Hím</option>
+                    </select>
+                </label>
+                <div class="customer-actions">
+                    <button class="button" type="submit">Mentés</button>
+                    <button class="button" type="button" id="cancel-pet">Mégse</button>
+                </div>
+            </form>
+        </section>
+        <noscript>A fiók kezeléséhez engedélyezd a JavaScriptet.</noscript>
+    </main>
+    <footer id="site-footer"></footer>
+</body>
+</html>

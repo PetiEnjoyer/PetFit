@@ -4,22 +4,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Belépés - PetFit</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Bejelentkezés · PetFit</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/account.css">
+    <script src="/store.js" defer></script>
+    <script src="/account-common.js" defer></script>
+    <script src="/loginscript.js" defer></script>
 </head>
 
 <body>
-    <div class="login-box">
-        <h1>Belépés - PetFit</h1>
-        <input type="text" id="username" placeholder="Username">
-
-        <input type="password" id="password" name="password" placeholder="Password" >
-
-        <button id="loginButton" class="LogRegButton">Belépés</button>
-        <a href="register.html" class="register">Nincs még fiókja?</a>
-        <a href="index.html" class="home-button">Vissza a főoldalra</a>
-    </div>
+    <header id="site-header"></header>
+    <main id="main-content" class="page-content customer-page">
+        <section class="customer-panel auth-panel">
+            <h1>Bejelentkezés</h1>
+            <form id="auth-form" class="customer-form" method="post" action="/api/auth/login">
+                <label for="username">E-mail-cím vagy felhasználónév</label>
+                <input type="text" id="username" name="identifier" autocomplete="username" maxlength="254" required>
+                <label for="password">Jelszó</label>
+                <input type="password" id="password" name="password" autocomplete="current-password" required>
+                <button id="loginButton" class="button" type="submit">Bejelentkezés</button>
+            </form>
+            <p id="page-status" class="status" role="status" hidden></p>
+            <p>Még nincs fiókod? <a href="/register.html" id="alternate-auth">Regisztrálj</a></p>
+            <noscript>A bejelentkezéshez engedélyezd a JavaScriptet.</noscript>
+        </section>
+    </main>
+    <footer id="site-footer"></footer>
 </body>
-<script src="loginscript.js"></script>
-
 </html>

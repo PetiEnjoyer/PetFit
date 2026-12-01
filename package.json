@@ -1,0 +1,23 @@
+{
+  "name": "petfit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PetFit kisállat-webshop",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "db:setup": "node backend/setup-db.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^17.0.0",
+    "express": "^5.3.0",
+    "libphonenumber-js": "^1.13.17",
+    "multer": "^2.5.0",
+    "mysql2": "^3.24.6"
+  }
+}

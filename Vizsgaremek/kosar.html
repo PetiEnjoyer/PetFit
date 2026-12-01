@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kosár · PetFit</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/account.css">
+    <script src="/store.js" defer></script>
+    <script src="/account-common.js" defer></script>
+    <script src="/kosar.js" defer></script>
+</head>
+<body>
+    <header id="site-header"></header>
+    <main id="main-content" class="page-content customer-page">
+        <div class="customer-heading">
+            <h1>Kosár</h1>
+            <a href="/termekek.html">Vásárlás folytatása</a>
+        </div>
+        <p id="page-status" class="status" role="status" hidden></p>
+        <p id="cart-empty" hidden>A kosarad üres.</p>
+        <ul id="cart-list" class="customer-items" role="list" aria-label="Kosár tételei"></ul>
+        <section id="checkout" class="customer-panel" aria-labelledby="checkout-title" hidden>
+            <h2 id="checkout-title">Rendelés leadása</h2>
+            <form id="checkout-form" class="customer-form checkout-form" method="post">
+                <div class="checkout-details">
+                    <fieldset class="checkout-fields">
+                        <legend>Címzett adatai</legend>
+                        <label for="shipping-recipient-name">Címzett teljes neve
+                            <input id="shipping-recipient-name" name="recipient_name" type="text"
+                                autocomplete="shipping name" maxlength="100" required>
+                        </label>
+                        <label for="shipping-phone">Telefonszám
+                            <input id="shipping-phone" name="phone" type="tel"
+                                autocomplete="shipping tel" maxlength="30" aria-describedby="shipping-phone-hint" required>
+                            <small id="shipping-phone-hint" class="checkout-field-hint">Például +36 30 123 4567</small>
+                        </label>
+                    </fieldset>
+                    <fieldset class="checkout-methods">
+                        <legend>Szállítási mód</legend>
+                        <div id="shipping-method-options"></div>
+                    </fieldset>
+                    <fieldset class="checkout-fields">
+                        <legend id="shipping-address-heading">Szállítási cím</legend>
+                        <label for="shipping-pickup-point" id="shipping-pickup-field" class="checkout-wide" hidden>Csomagpont neve vagy azonosítója
+                            <input id="shipping-pickup-point" name="pickup_point" maxlength="120" disabled>
+                        </label>
+                        <label for="shipping-postal-code">Irányítószám
+                            <input id="shipping-postal-code" name="postal_code" type="text"
+                                autocomplete="shipping postal-code" inputmode="numeric" pattern="[1-9][0-9]{3}" maxlength="4"
+                                title="Négy számjegyből álló magyar irányítószám." aria-describedby="postcode-lookup-status" required>
+                        </label>
+                        <label for="shipping-city">Település
+                            <select id="shipping-city" name="city" autocomplete="shipping address-level2" aria-describedby="postcode-lookup-status" required disabled>
+                                <option value="">Előbb add meg az irányítószámot</option>
+                            </select>
+                        </label>
+                        <p id="postcode-lookup-status" class="status checkout-wide" role="status" hidden></p>
+                        <button id="postcode-lookup-retry" class="button button-outline checkout-wide" type="button" hidden>Település újrakeresése</button>
+                        <label for="shipping-street-address" class="checkout-wide">Közterület neve és házszám
+                            <input id="shipping-street-address" name="street_address" type="text"
+                                autocomplete="shipping address-line1" maxlength="150" aria-describedby="shipping-street-hint" required>
+                            <small id="shipping-street-hint" class="checkout-field-hint">Például Petőfi Sándor utca 12/A</small>
+                        </label>
+                        <label for="shipping-address-detail" id="shipping-address-detail-field" class="checkout-wide">Emelet, ajtó vagy egyéb címrészlet (opcionális)
+                            <input id="shipping-address-detail" name="address_detail" type="text"
+                                autocomplete="shipping address-line2" maxlength="100">
+                        </label>
+                        <label for="shipping-delivery-note" class="checkout-wide">Szállítási megjegyzés (opcionális)
+                            <textarea id="shipping-delivery-note" name="delivery_note" rows="2" maxlength="300"></textarea>
+                        </label>
+                    </fieldset>
+                </div>
+                <section id="checkout-summary" class="checkout-summary" aria-labelledby="checkout-summary-title">
+                    <h3 id="checkout-summary-title">Összesítés</h3>
+                    <dl class="checkout-totals" aria-live="polite" aria-atomic="true">
+                        <div><dt>Termékek részösszege</dt><dd><output id="cart-subtotal"></output></dd></div>
+                        <div><dt>Szállítás</dt><dd><output id="cart-shipping-fee"></output></dd></div>
+                        <div class="customer-total"><dt>Fizetendő</dt><dd><output id="cart-total"></output></dd></div>
+                    </dl>
+                    <p id="shipping-free-progress" class="customer-subtle" hidden></p>
+                    <p id="checkout-status" class="status" role="status" hidden></p>
+                    <button class="button" type="submit" id="checkout-submit" disabled>Megrendelem</button>
+                </section>
+            </form>
+        </section>
+        <noscript>A kosár kezeléséhez engedélyezd a JavaScriptet.</noscript>
+    </main>
+    <footer id="site-footer"></footer>
+</body>
+</html>

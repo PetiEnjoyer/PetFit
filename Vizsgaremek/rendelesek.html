@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rendeléseim · PetFit</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/account.css">
+    <script src="/store.js" defer></script>
+    <script src="/order-shipping.js" defer></script>
+    <script src="/account-common.js" defer></script>
+    <script src="/rendelesek.js" defer></script>
+</head>
+<body>
+    <header id="site-header"></header>
+    <main id="main-content" class="page-content customer-page">
+        <div class="customer-heading">
+            <h1>Rendeléseim</h1>
+            <a href="/fiok.html">Vissza a fiókomhoz</a>
+        </div>
+        <p id="page-status" class="status" role="status" hidden></p>
+        <p id="orders-empty" hidden>Még nem adtál le rendelést.</p>
+        <ul id="orders-list" class="customer-items" role="list" aria-label="Korábbi rendelések"></ul>
+        <noscript>A rendelések megtekintéséhez engedélyezd a JavaScriptet.</noscript>
+    </main>
+    <footer id="site-footer"></footer>
+</body>
+</html>

@@ -1,33 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hu">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PetFit</title>
-    <link rel="stylesheet" href="style.css">
+    <title>PetFit · Kisállat-webshop</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/store.js" defer></script>
+    <script src="/catalog.js" defer></script>
 </head>
-
 <body>
-<header class="site-header">
-<a href="index.html" class="PetFit"><img src="images/logo.png" alt="PetFit"></a>
-<form class="search-form" action="#" role="search">
-<label for="search">Keresés</label>
-<input type="search" id="search" name="search" placeholder="Keresés...">
-<button type="submit">Keresés</button>
-</form>
-<a href="login.html" class="header-icon"><img src="images/profile_picture.png" alt="Bejelentkezés"></a>
-<a href="#" class="header-icon"><img src="images/cart.png" alt="Kosár"></a>
-</header>
-<div class="navbar">
-<a href="kutyaknak.html">Kutyáknak</a>
-<a href="macskaknak.html">Macskáknak</a>
-<a href="hulloknek.html">Hüllőknek</a>
-<a href="halaknak.html">Halak</a>
-<a href="ragcsaloknak.html">Rágcsálók</a>
-<a href="rolunk.html">Rólunk</a>
-</div>
+    <header id="site-header"></header>
+    <main id="main-content">
+        <section class="hero page-content" aria-labelledby="home-title">
+            <div class="hero-copy">
+                <h1 id="home-title">Találd meg, ami illik <em>a kedvencedhez.</em></h1>
+                <p>Felszerelés, játék és eledel egy helyen. A kisállatod profiljával személyre szabott ajánlásokat is kapsz.</p>
+                <div class="button-row">
+                    <a class="button" href="/termekek.html">Termékek böngészése <span aria-hidden="true">→</span></a>
+                    <a class="button button-outline" href="/fiok.html">Kisállat-profilom</a>
+                </div>
+            </div>
+            <img class="hero-image" src="/images/hero.jpg" alt="Kisállatok a PetFit kínálatával" fetchpriority="high">
+        </section>
+
+        <section class="page-content home-section category-section" aria-labelledby="categories-title">
+            <h2 id="categories-title">Kinek vásárolsz?</h2>
+            <div class="species-grid">
+                <a class="species-tile" href="/kutyaknak.html"><span>Kutyáknak</span><span aria-hidden="true">↗</span></a>
+                <a class="species-tile" href="/macskaknak.html"><span>Macskáknak</span><span aria-hidden="true">↗</span></a>
+                <a class="species-tile" href="/hulloknek.html"><span>Hüllőknek</span><span aria-hidden="true">↗</span></a>
+                <a class="species-tile" href="/halaknak.html"><span>Halaknak</span><span aria-hidden="true">↗</span></a>
+                <a class="species-tile" href="/ragcsaloknak.html"><span>Rágcsálóknak</span><span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+
+        <section id="catalog" class="page-content home-section" data-catalog data-popular aria-labelledby="popular-title">
+            <div class="section-heading">
+                <h2 id="popular-title">Népszerű termékek</h2>
+                <a href="/termekek.html" class="text-link">Összes termék <span aria-hidden="true">→</span></a>
+            </div>
+            <p id="catalog-status" class="status" role="status" hidden></p>
+            <ul id="catalog-products" class="product-grid" aria-label="Termékek" role="list"></ul>
+            <noscript>A terméklista megjelenítéséhez engedélyezd a JavaScriptet.</noscript>
+        </section>
+
+        <section class="page-content home-section feature-grid" aria-label="PetFit ajánlók">
+            <article class="feature-card">
+                <h2>Smart Match</h2>
+                <p>Az aktív kisállatod kora, súlya, mérete és aktivitása alapján láthatod, mennyire illik hozzá egy termék.</p>
+                <a class="text-link" href="/fiok.html">Kisállat-profilok <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="feature-card">
+                <h2>Smart Size Finder</h2>
+                <p>Add meg kisállatod méreteit a termékoldalon, és segítünk kiválasztani a megfelelő, készleten lévő méretet.</p>
+                <a class="text-link" href="/termekek.html?category=felszereles">Felszerelések <span aria-hidden="true">→</span></a>
+            </article>
+        </section>
+    </main>
+    <footer id="site-footer"></footer>
 </body>
-
-
 </html>

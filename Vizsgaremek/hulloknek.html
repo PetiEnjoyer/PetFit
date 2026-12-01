@@ -1,33 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hu">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hüllők</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Hüllőknek · PetFit</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/store.js" defer></script>
+    <script src="/catalog.js" defer></script>
 </head>
-
 <body>
-<header class="site-header">
-<a href="index.html" class="PetFit"><img src="images/logo.png" alt="PetFit"></a>
-<form class="search-form" action="#" role="search">
-<label for="search">Keresés</label>
-<input type="search" id="search" name="search" placeholder="Keresés...">
-<button type="submit">Keresés</button>
-</form>
-<a href="login.html" class="header-icon"><img src="images/profile_picture.png" alt="Bejelentkezés"></a>
-<a href="#" class="header-icon"><img src="images/cart.png" alt="Kosár"></a>
-</header>
-<div class="navbar">
-<a href="kutyaknak.html">Kutyáknak</a>
-<a href="macskaknak.html">Macskáknak</a>
-<a href="hulloknek.html">Hüllőknek</a>
-<a href="halaknak.html">Halak</a>
-<a href="ragcsaloknak.html">Rágcsálók</a>
-<a href="rolunk.html">Rólunk</a>
-</div>
+    <header id="site-header"></header>
+    <main id="main-content" class="page-content catalog-page" data-catalog data-species="reptile">
+        <h1>Hüllőknek</h1>
+        <form class="catalog-filters" id="catalog-filters" action="/hulloknek.html" method="get">
+            <label>Keresés
+                <input type="search" name="search" placeholder="Terméknév vagy leírás" maxlength="120">
+            </label>
+            <label>Terméktípus
+                <select name="category"><option value="">Minden típus</option></select>
+            </label>
+            <label>Rendezés
+                <select name="sort">
+                    <option value="">Alapértelmezett</option>
+                    <option value="price_asc">Ár szerint növekvő</option>
+                    <option value="price_desc">Ár szerint csökkenő</option>
+                    <option value="match">Illeszkedés szerint</option>
+                    <option value="popular">Népszerűség szerint</option>
+                </select>
+            </label>
+            <button type="submit" class="button">Szűrés</button>
+        </form>
+        <p id="catalog-status" class="status" role="status" hidden></p>
+        <ul id="catalog-products" class="product-grid" aria-label="Termékek" role="list"></ul>
+        <noscript>A terméklista megjelenítéséhez engedélyezd a JavaScriptet.</noscript>
+    </main>
+    <footer id="site-footer"></footer>
 </body>
-
-
 </html>

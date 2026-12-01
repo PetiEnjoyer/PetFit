@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termék · PetFit</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/store.js" defer></script>
+    <script src="/termek.js" defer></script>
+</head>
+<body>
+    <header id="site-header"></header>
+    <main id="main-content" class="page-content detail-page">
+        <a class="text-link back-link" href="/termekek.html"><span aria-hidden="true">←</span> Vissza a termékekhez</a>
+        <p id="detail-status" class="status" role="status">Termék betöltése…</p>
+        <article id="product-detail" hidden>
+            <div class="detail-grid">
+                <div id="detail-media" class="detail-media"></div>
+                <div class="detail-copy">
+                    <p id="detail-meta" class="product-meta"></p>
+                    <h1 id="detail-name"></h1>
+                    <p id="detail-price" class="detail-price"></p>
+                    <p id="detail-description"></p>
+                    <section id="detail-match" class="match-panel" aria-label="Smart Match" hidden>
+                        <p id="detail-score" class="match-score"></p>
+                        <details id="detail-match-breakdown" hidden>
+                            <summary>Az illeszkedés részletei</summary>
+                            <ul id="detail-match-details"></ul>
+                        </details>
+                    </section>
+                    <p id="detail-stock" class="product-stock" aria-live="polite"></p>
+                    <form id="add-to-cart" class="buy-form">
+                        <label id="size-field" hidden>Méret
+                            <select name="product_size_id"></select>
+                        </label>
+                        <label>Mennyiség
+                            <input name="quantity" type="number" value="1" min="1" step="1" required>
+                        </label>
+                        <button class="button" type="submit">Kosárba</button>
+                        <button id="favorite-button" class="button button-outline" type="button" aria-pressed="false">Kedvencekhez</button>
+                    </form>
+                    <div class="button-row" id="detail-account-links" hidden>
+                        <a id="detail-login" class="button" href="/login.html">Belépés a vásárláshoz</a>
+                        <a class="text-link" href="/fiok.html">Kisállat-profilok</a>
+                    </div>
+                    <p id="purchase-status" class="status" role="status" hidden></p>
+                </div>
+            </div>
+
+            <section id="size-finder" class="panel detail-section" aria-labelledby="size-heading" hidden>
+                <h2 id="size-heading">Smart Size Finder</h2>
+                <p>Add meg a mért adatokat. A súlyt az aktív kisállat profiljából is át tudjuk venni.</p>
+                <form id="size-form" class="form-grid size-form">
+                    <label>Nyakkörfogat (cm)<input type="number" name="neck" min="0.01" step="0.01" inputmode="decimal"></label>
+                    <label>Mellkaskörfogat (cm)<input type="number" name="chest" min="0.01" step="0.01" inputmode="decimal"></label>
+                    <label>Testsúly (kg)<input type="number" name="weight" min="0.001" step="0.001" inputmode="decimal"></label>
+                    <button class="button button-outline" type="submit">Méret ajánlása</button>
+                </form>
+                <p id="size-status" class="status" role="status" hidden></p>
+            </section>
+
+            <section class="panel detail-section" aria-labelledby="reviews-heading">
+                <h2 id="reviews-heading">Vásárlói értékelések</h2>
+                <p id="reviews-status" class="status" role="status" hidden></p>
+                <ul id="product-reviews" class="reviews-list" role="list"></ul>
+                <p id="review-login-prompt" hidden><a id="review-login" class="text-link" href="/login.html">Jelentkezz be az értékeléshez</a></p>
+                <form id="review-form" class="review-form" hidden>
+                    <h3>Értékeld a terméket</h3>
+                    <label>Csillagok
+                        <select name="rating" required>
+                            <option value="">Válassz értékelést</option>
+                            <option value="5">5 csillag</option>
+                            <option value="4">4 csillag</option>
+                            <option value="3">3 csillag</option>
+                            <option value="2">2 csillag</option>
+                            <option value="1">1 csillag</option>
+                        </select>
+                    </label>
+                    <label>Megjegyzés<textarea name="comment" rows="3" maxlength="1000" required></textarea></label>
+                    <button class="button" type="submit">Értékelés elküldése</button>
+                    <p id="review-submit-status" class="status" role="status" hidden></p>
+                </form>
+            </section>
+        </article>
+    </main>
+    <footer id="site-footer"></footer>
+</body>
+</html>

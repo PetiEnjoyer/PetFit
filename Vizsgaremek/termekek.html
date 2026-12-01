@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termékek · PetFit</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/store.js" defer></script>
+    <script src="/catalog.js" defer></script>
+</head>
+<body>
+    <header id="site-header"></header>
+    <main id="main-content" class="page-content catalog-page" data-catalog>
+        <h1>Termékek</h1>
+        <form class="catalog-filters" id="catalog-filters" action="/termekek.html" method="get">
+            <label>Keresés
+                <input type="search" name="search" placeholder="Terméknév vagy leírás" maxlength="120">
+            </label>
+            <label>Állatfaj
+                <select name="species">
+                    <option value="">Minden állatfaj</option>
+                    <option value="dog">Kutyák</option>
+                    <option value="cat">Macskák</option>
+                    <option value="reptile">Hüllők</option>
+                    <option value="fish">Halak</option>
+                    <option value="rodent">Rágcsálók</option>
+                </select>
+            </label>
+            <label>Terméktípus
+                <select name="category"><option value="">Minden típus</option></select>
+            </label>
+            <label>Rendezés
+                <select name="sort">
+                    <option value="">Alapértelmezett</option>
+                    <option value="price_asc">Ár szerint növekvő</option>
+                    <option value="price_desc">Ár szerint csökkenő</option>
+                    <option value="match">Illeszkedés szerint</option>
+                    <option value="popular">Népszerűség szerint</option>
+                </select>
+            </label>
+            <button type="submit" class="button">Szűrés</button>
+        </form>
+        <p id="catalog-status" class="status" role="status" hidden></p>
+        <ul id="catalog-products" class="product-grid" aria-label="Termékek" role="list"></ul>
+        <noscript>A terméklista megjelenítéséhez engedélyezd a JavaScriptet.</noscript>
+    </main>
+    <footer id="site-footer"></footer>
+</body>
+</html>

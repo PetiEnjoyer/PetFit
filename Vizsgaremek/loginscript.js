@@ -1,0 +1,1 @@
+window.PetFitAccount.bindAuthForm();
